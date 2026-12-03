@@ -1,8 +1,34 @@
 # Stroke Prediction and Classification Pipeline
 
-**Original FYP title:** Towards Integrated Stroke Diagnosis Support: Clinical Risk Prediction with XGBoost and CT Subtype Classification with ResNet
+**Undergraduate Final Year Project (FYP) | Xiamen University Malaysia | Data Science**
 
-Final-year data science project by Yun Han Foo. The project explores two independent tasks: predicting the stroke label from tabular health features and classifying brain CT slices as normal, bleeding or ischemic. It is an academic research project.
+**Author:** Yun Han Foo · **FYP grade point: 3.70** (author-reported)
+
+**Final presentation title:** Towards Integrated Stroke Diagnosis Support: Clinical Risk Prediction with XGBoost and CT Subtype Classification with ResNet
+
+**Original thesis proposal:** Dual-Model AI Framework for Independent Stroke Risk Prediction and CT-Based Subtype Classification (June 2025)
+
+[Research proposal and objectives](docs/research-proposal.md) · [Notebook audit](docs/notebook-audit.md) · [Data setup](data/README.md)
+
+## Research overview
+
+This undergraduate research investigates explainable AI for stroke-related prediction and CT subtype classification. The original proposal addressed model opacity, generalizability and the lack of paired clinical and imaging datasets. The final implementation consists of two complementary, independent pipelines rather than a fused patient-level diagnostic model.
+
+### Workflow
+
+```mermaid
+flowchart TD
+    A[Stroke AI research] --> B[Structured clinical data]
+    A --> C[Brain CT images]
+    B --> D[Fold-local preprocessing]
+    D --> E[Logistic regression and XGBoost]
+    E --> F[OOF evaluation and feature importance]
+    C --> G[Image preprocessing and augmentation]
+    G --> H[Residual CNN and transfer learning]
+    H --> I[Subtype evaluation and optional Grad-CAM]
+```
+
+The clinical workflow predicts the dataset's binary stroke label; it does not establish prospective clinical risk. The imaging workflow classifies normal, bleeding and ischemic CT slices. Patient-level fusion, SHAP and attention mechanisms were proposed research directions but are not verified deliverables.
 
 | Workflow | Methods | Verification |
 | --- | --- | --- |
@@ -49,8 +75,8 @@ Open the prediction notebook and run all cells. Set `AUGMENT_XGB = True` for the
 
 For classification, use `python -m pip install -r requirements-classification.txt` in its Python environment. Open the classification notebook and configure `PATIENT_MANIFEST`, `MODEL`, and `RUN_DIR` in the first code cell. The default training path may download ImageNet weights. Set `USE_IMAGENET_WEIGHTS = False` for a randomly initialized run. Use a fresh output directory for each experiment. The data guide explains supplied splits, checkpoints and external evaluation.
 
-## Research notes
+## Research notes and limitations
 
-The [notebook audit](docs/notebook-audit.md) documents the source revisions, historical metrics, missing inputs, leakage findings and reconstruction choices. The package contains source notebooks and aggregate result tables. Data files, per-record predictions, images and model checkpoints are kept locally.
+The [research proposal summary](docs/research-proposal.md) traces the original objectives and changes in methodology. The [notebook audit](docs/notebook-audit.md) documents the source revisions, historical metrics, missing inputs, leakage findings and reconstruction choices. The package contains source notebooks and aggregate result tables. Data files, per-record predictions, images and model checkpoints are kept locally.
 
 **Research status:** Prediction reruns completed; historical CT performance remains unverified. Not intended for clinical use.
