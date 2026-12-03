@@ -53,4 +53,4 @@ For classification, use `python -m pip install -r requirements-classification.tx
 
 The [notebook audit](docs/notebook-audit.md) documents the source revisions, historical metrics, missing inputs, leakage findings and reconstruction choices. The package contains source notebooks and aggregate result tables. Data files, per-record predictions, images and model checkpoints are kept locally.
 
-**Publication status:** README published; supporting project files are pending upload.
+**Research status:** Prediction reruns completed; historical CT performance remains unverified. Not intended for clinical use.
