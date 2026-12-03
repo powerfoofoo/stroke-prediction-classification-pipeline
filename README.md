@@ -8,7 +8,7 @@
 
 **Original thesis proposal:** Dual-Model AI Framework for Independent Stroke Risk Prediction and CT-Based Subtype Classification (June 2025)
 
-[Research proposal and objectives](docs/research-proposal.md) · [Notebook audit](docs/notebook-audit.md) · [Data setup](data/README.md)
+[Research proposal and objectives](docs/research-proposal.md) · [Original proposal (public PDF)](docs/research-proposal.pdf) · [Notebook audit](docs/notebook-audit.md) · [Data setup](data/README.md)
 
 ## Research overview
 

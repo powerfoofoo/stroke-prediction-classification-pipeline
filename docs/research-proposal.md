@@ -6,6 +6,8 @@
 
 **Final presentation title:** Towards Integrated Stroke Diagnosis Support: Clinical Risk Prediction with XGBoost and CT Subtype Classification with ResNet
 
+[Download the original proposal (public PDF)](research-proposal.pdf)
+
 ## Research motivation
 
 The proposal identifies three challenges: opaque model decisions, limited generalizability across patient populations, and separation of clinical records from medical images. Its aim was to investigate explainable AI for stroke-related prediction and subtype classification, including situations where paired clinical and imaging data are unavailable.
